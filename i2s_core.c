@@ -122,7 +122,7 @@ I2S_MODE i2s_get_i2s_mode(void){
 }
 
 static void i2s_sm_setup(PIO pio, uint sm, uint offset, pio_sm_config sm_config, uint data_pin, uint clock_pin_base, uint clock_pin_count){
-    pio_gpio_init(pio, i2s_dout_pin);
+    pio_gpio_init(pio, data_pin);
     for (int i = 0; i < clock_pin_count; i++){
         pio_gpio_init(pio, clock_pin_base + i);
     }
