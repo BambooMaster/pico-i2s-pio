@@ -50,8 +50,8 @@ static const int32_t db_to_vol[101] = {
 int i2s_unpack_uacdata(uint8_t* in, int sample, uint8_t resolution, int32_t *buf_l, int32_t *buf_r){
     if (resolution == 16){
         int16_t *d = (int16_t*)in;
-        sample /= 2;
-        for (int i = 0; i < sample / 2; i++){
+        sample /= 4;
+        for (int i = 0; i < sample; i++){
             buf_l[i] = *d++ << 16;
             buf_r[i] = *d++ << 16;
         }
@@ -59,8 +59,8 @@ int i2s_unpack_uacdata(uint8_t* in, int sample, uint8_t resolution, int32_t *buf
     else if (resolution == 24){
         uint8_t *d = in;
         int32_t e;
-        sample /= 3;
-        for (int i = 0; i < sample / 2; i++){
+        sample /= 6;
+        for (int i = 0; i < sample; i++){
             e = 0;
             e |= *d++ << 8;
             e |= *d++ << 16;
@@ -75,14 +75,16 @@ int i2s_unpack_uacdata(uint8_t* in, int sample, uint8_t resolution, int32_t *buf
     }
     else if (resolution == 32){
         int32_t *d = (int32_t*)in;
-        sample /= 4;
-        for (int i = 0; i < sample / 2; i++){
+        sample /= 8;
+        for (int i = 0; i < sample; i++){
             buf_l[i] = *d++;
             buf_r[i] = *d++;
         }
     }
-
-    return sample / 2;
+    else {
+        sample = 0;
+    }
+    return sample;
 }
 
 void i2s_volume_change(int16_t v, int8_t ch){
