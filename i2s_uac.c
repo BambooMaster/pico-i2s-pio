@@ -96,32 +96,32 @@ void i2s_volume_change(int16_t v, int8_t ch){
     int mul_l, mul_r;
 
     if (ch == 0){
-        atomic_store(&i2s_vol_l, v);
-        atomic_store(&i2s_vol_r, v);
+        atomic_store_explicit(&i2s_vol_l, v, memory_order_relaxed);
+        atomic_store_explicit(&i2s_vol_r, v, memory_order_relaxed);
 
         mul_l = db_to_vol[vol_index];
         mul_r = db_to_vol[vol_index];
-        atomic_store(&i2s_mul_l, mul_l);
-        atomic_store(&i2s_mul_r, mul_r);
+        atomic_store_explicit(&i2s_mul_l, mul_l, memory_order_relaxed);
+        atomic_store_explicit(&i2s_mul_r, mul_r, memory_order_relaxed);
     }
     else if (ch == 1){
-        atomic_store(&i2s_vol_l, v);
+        atomic_store_explicit(&i2s_vol_l, v, memory_order_relaxed);
 
         mul_l = db_to_vol[vol_index];
-        atomic_store(&i2s_mul_l, mul_l);
+        atomic_store_explicit(&i2s_mul_l, mul_l, memory_order_relaxed);
     }
     else if (ch == 2){
-        atomic_store(&i2s_vol_r, v);
+        atomic_store_explicit(&i2s_vol_r, v, memory_order_relaxed);
 
         mul_r = db_to_vol[vol_index];
-        atomic_store(&i2s_mul_r, mul_r);
+        atomic_store_explicit(&i2s_mul_r, mul_r, memory_order_relaxed);
     }
 }
 
 void i2s_volume(int32_t *buf_l, int32_t *buf_r, int length){
     int mul_l, mul_r;
-    mul_l = atomic_load(&i2s_mul_l);
-    mul_r = atomic_load(&i2s_mul_r);
+    mul_l = atomic_load_explicit(&i2s_mul_l, memory_order_relaxed);
+    mul_r = atomic_load_explicit(&i2s_mul_r, memory_order_relaxed);
 
     for (int i = 0; i < length; i++){
         buf_l[i] = (int32_t)(((int64_t)buf_l[i] * mul_l) >> 29u);
@@ -130,9 +130,9 @@ void i2s_volume(int32_t *buf_l, int32_t *buf_r, int length){
 }
 
 int16_t i2s_get_volume_l(void){
-    return atomic_load(&i2s_vol_l);
+    return atomic_load_explicit(&i2s_vol_l, memory_order_relaxed);
 }
 
 int16_t i2s_get_volume_r(void){
-    return atomic_load(&i2s_vol_r);
+    return atomic_load_explicit(&i2s_vol_r, memory_order_relaxed);
 }
