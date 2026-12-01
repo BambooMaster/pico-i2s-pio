@@ -181,6 +181,6 @@ void i2s_dma_transfer_blocking(const int32_t *tx_buf_a, const int32_t *tx_buf_b,
  * @return 生成された送信データの長さ
  * @note Dual/EXDFモード時は、送信バッファBのデータが data_pin+1 に出力されます。
  */
-int i2s_format_piodata(const int32_t *buf_l, const int32_t *buf_r, int length, uint32_t *tx_buf_a, uint32_t *tx_buf_b);
+int i2s_format_piodata(const int32_t *buf_l, const int32_t *buf_r, int length, int32_t *tx_buf_a, int32_t *tx_buf_b);
 
 #endif
