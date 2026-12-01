@@ -112,8 +112,8 @@ int i2s_dequeue(int32_t *buf_l, int32_t *buf_r, int length){
 }
 
 int i2s_get_queue_length(void){
-    int w = atomic_load_explicit(&queue_write, memory_order_acquire);
-    int r = atomic_load_explicit(&queue_read,  memory_order_acquire);
+    int w = atomic_load_explicit(&queue_write, memory_order_relaxed);
+    int r = atomic_load_explicit(&queue_read,  memory_order_relaxed);
 
     if (w >= r) return w - r;
     return I2S_QUEUE_MAX - r + w;
