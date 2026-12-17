@@ -101,12 +101,16 @@ void i2s_set_pin(uint data_pin, uint clock_pin_base, uint mclk_pin){
 
 // ロージッターモードを使うときはuart,i2c,spi設定よりも先に呼び出す
 void i2s_set_config(PIO pio, CLOCK_MODE clock_mode, I2S_MODE mode){
-    i2s_pio = pio;
-    i2s_sm = pio_claim_unused_sm(pio, true);
-    i2s_mclk_sm = pio_claim_unused_sm(pio, true);
-    i2s_dual_sm = pio_claim_unused_sm(pio, true);
     i2s_clock_mode = clock_mode;
     i2s_mode = mode;
+    i2s_pio = pio;
+    i2s_sm = pio_claim_unused_sm(pio, true);
+    if (i2s_mode == MODE_I2S || i2s_mode == MODE_I2S_DUAL){
+      i2s_mclk_sm = pio_claim_unused_sm(pio, true);
+    }
+    if (i2s_mode == MODE_I2S_DUAL || i2s_mode == MODE_PT8211_DUAL || i2s_mode == MODE_EXDF){
+      i2s_dual_sm = pio_claim_unused_sm(pio, true);
+    }
 
     // あらかじめclk_periをclk_sysから分離する
     if (i2s_clock_mode == CLOCK_MODE_LOW_JITTER){
