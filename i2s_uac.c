@@ -52,25 +52,23 @@ int i2s_unpack_uacdata(uint8_t* in, int sample, uint8_t resolution, int32_t *buf
         int16_t *d = (int16_t*)in;
         sample /= 4;
         for (int i = 0; i < sample; i++){
-            buf_l[i] = *d++ << 16;
-            buf_r[i] = *d++ << 16;
+            buf_l[i] = (int32_t)((uint32_t)*d++ << 16);
+            buf_r[i] = (int32_t)((uint32_t)*d++ << 16);
         }
     }
     else if (resolution == 24){
         uint8_t *d = in;
-        int32_t e;
+        uint32_t e;
         sample /= 6;
         for (int i = 0; i < sample; i++){
-            e = 0;
-            e |= *d++ << 8;
-            e |= *d++ << 16;
-            e |= *d++ << 24;
-            buf_l[i] = e;
-            e = 0;
-            e |= *d++ << 8;
-            e |= *d++ << 16;
-            e |= *d++ << 24;
-            buf_r[i] = e;
+            e  = (uint32_t)*d++ << 8;
+            e |= (uint32_t)*d++ << 16;
+            e |= (uint32_t)*d++ << 24;
+            buf_l[i] = (int32_t)e;
+            e  = (uint32_t)*d++ << 8;
+            e |= (uint32_t)*d++ << 16;
+            e |= (uint32_t)*d++ << 24;
+            buf_r[i] = (int32_t)e;
         }
     }
     else if (resolution == 32){
